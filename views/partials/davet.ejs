@@ -6,7 +6,7 @@
         </div>
         <div class="dugmeler">
             <a class="dugme acik" href="tel:<%= site.telefonlar[0].numara %>"><%- include("ikon", { ikon: "telefon" }) %> <%= site.telefonlar[0].yazi %></a>
-            <a class="dugme cizgili" href="https://wa.me/<%= site.whatsapp %>"><%- include("ikon", { ikon: "whatsapp" }) %> WhatsApp'tan yazın</a>
+            <a class="dugme cizgili" href="<%= site.geziAdresi %>"><%- include("ikon", { ikon: "whatsapp" }) %> Okulu gezmek için yazın</a>
         </div>
     </div>
 </section>

@@ -85,6 +85,8 @@ const okulVerisi = {
   sameAs: [site.instagram, site.facebook],
 };
 
+site.geziAdresi = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.geziMesaji)}`;
+
 async function sayfaYaz(sablon, dosyaAdi, sayfa, veri = {}) {
   const adres = dosyaAdi === "index" ? "" : dosyaAdi;
   const html = await ejs.renderFile(path.join(KOK, "views", `${sablon}.ejs`), {
@@ -94,7 +96,6 @@ async function sayfaYaz(sablon, dosyaAdi, sayfa, veri = {}) {
       tur: "website",
       gorselUrl: `${site.adresUrl}/images/paylasim.jpg`,
       jsonLd: jsonLd(okulVerisi),
-      reklam: false,
       bolum: adres,
       ...sayfa,
       url: `${site.adresUrl}/${adres}`,
@@ -117,7 +118,7 @@ async function derle() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.cpSync(path.join(KOK, "public"), DIST, { recursive: true });
 
-  await sayfaYaz("index", "index", { baslik: "Özel Bursa Yeşeren Umutlar Anaokulu | Güvenli ve Sevgi Dolu Eğitim", reklam: true }, { yazilar });
+  await sayfaYaz("index", "index", { baslik: `${site.ad} | Demirtaş, Osmangazi, Bursa` }, { yazilar });
   await sayfaYaz("blogs", "blogs", { baslik: `Blog | ${site.kisaAd}`, aciklama: "Çocuk gelişimi, eğitim yaklaşımları ve anaokulu hayatı üzerine yazılar." }, { yazilar });
   await sayfaYaz("hakkimizda", "hakkimizda", { baslik: `Hakkımızda | ${site.kisaAd}`, aciklama: "Yeşeren Umutlar Anaokulu'nun oyun temelli eğitim anlayışı, öğretmen kadrosu ve hedefleri." });
   await sayfaYaz("iletisim", "iletisim", { baslik: `İletişim | ${site.kisaAd}`, aciklama: `${site.kisaAd} adres, telefon, e-posta ve çalışma saatleri. ${site.adres}` });

@@ -12,10 +12,10 @@
             <div class="kap">
                 <div>
                     <h1>Yeşeren umutlarla büyüyen çocuklar</h1>
-                    <p>Sevgi, güven ve eğlence dolu bir ortamda, minik kalplerin büyük hayaller kurmasını sağlıyoruz.</p>
+                    <p>Bursa Osmangazi Demirtaş'taki anaokulumuzda, sevgi, güven ve eğlence dolu bir ortamda minik kalplerin büyük hayaller kurmasını sağlıyoruz.</p>
                     <div class="dugmeler">
-                        <a class="dugme" href="iletisim">Bize ulaşın</a>
-                        <a class="dugme cizgili" href="blogs">Yazılarımızı okuyun</a>
+                        <a class="dugme" href="<%= site.geziAdresi %>"><%- include("partials/ikon", { ikon: "whatsapp" }) %> Okulu gezmek için yazın</a>
+                        <a class="dugme cizgili" href="iletisim">Bize ulaşın</a>
                     </div>
                 </div>
                 <img src="images/cizim-okul.webp" alt="Anaokulu binasının önünde neşeyle zıplayan iki çocuk" width="1200" height="600" fetchpriority="high">
@@ -68,6 +68,32 @@
                     <%- include("partials/blog-kart", { yazi, baslikEtiketi: "h3" }) %>
                     <% }) %>
                 </div>
+            </div>
+        </section>
+
+        <section class="bant yesil">
+            <div class="kap sorular">
+                <h2>Sık sorulan sorular</h2>
+                <details>
+                    <summary>Okulu gezebilir miyiz?</summary>
+                    <p>Evet. Size uygun günü kararlaştırmak için <a href="<%= site.geziAdresi %>">WhatsApp'tan yazın</a> ya da <a href="tel:<%= site.telefonlar[0].numara %>"><%= site.telefonlar[0].yazi %></a> numarasını arayın.</p>
+                </details>
+                <details>
+                    <summary>Hangi gün ve saatlerde açıksınız?</summary>
+                    <p><% site.calismaSaatleri.forEach(s => { %><%= s.gun %>: <%= s.saat %><br><% }) %></p>
+                </details>
+                <details>
+                    <summary>Okul nerede?</summary>
+                    <p><%= site.adres %>. Haritayı <a href="iletisim">iletişim sayfamızda</a> bulabilirsiniz.</p>
+                </details>
+                <details>
+                    <summary>Nasıl bir eğitim anlayışınız var?</summary>
+                    <p>Oyun temelli eğitim anlayışıyla çocukların sosyal, duygusal ve bilişsel gelişimini birlikte destekliyoruz. Ayrıntılar <a href="hakkimizda">Hakkımızda</a> sayfamızda.</p>
+                </details>
+                <details>
+                    <summary>Kayıt ve ücret bilgisini nasıl alabilirim?</summary>
+                    <p>Çocuğunuzun yaşını belirterek bizi arayın ya da WhatsApp'tan yazın. Kayıt koşullarını ve ücretleri size anlatalım.</p>
+                </details>
             </div>
         </section>
 

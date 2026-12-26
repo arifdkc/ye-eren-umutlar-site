@@ -15,131 +15,31 @@
             </div>
         </section>
         <div class="kap yazi duz">
-      <p><%= site.ad %> ("biz", "sitemiz") ziyaretçilerimizin gizliliğine önem verir. Bu sayfada sitemizde toplanan bilgilerin türleri, kullanım amacı ve kullanıcı hakları açıklanmaktadır.</p>
+            <p>Bu sayfa, <%= site.ad %> sitesini ziyaret ettiğinizde hangi bilgilerin işlendiğini anlatır.</p>
 
-      <section>
-        <h2>1. Hangi Bilgileri Topluyoruz?</h2>
-        <p>Web sitemiz aracılığıyla aşağıdaki bilgi türleri toplanabilir:</p>
-        <ul>
-          <li><strong>İletişim bilgileri:</strong> İletişim formu yoluyla sağlanan ad, e-posta, telefon gibi bilgiler.</li>
-          <li><strong>Teknik veriler:</strong> IP adresi (anonimleştirilebilir), tarayıcı türü, sayfa görüntülemeleri, erişim zamanı gibi anonim kullanım verileri.</li>
-          <li><strong>Çerezler (cookies):</strong> Site deneyimini geliştirmek ve temel analitik/reklam amaçları için çerezler kullanılabilir.</li>
-        </ul>
-      </section>
+            <h2>Sitenin topladığı bilgiler</h2>
+            <p>Sitemizde üyelik, iletişim formu, reklam ve ziyaretçi ölçüm aracı yoktur. Reklam ya da izleme amacıyla çerez kullanmayız.</p>
+            <p>Blog yazılarında yazı boyutunu değiştirirseniz seçiminiz yalnızca kendi tarayıcınızda saklanır, bize gönderilmez.</p>
 
-      <section>
-        <h2>2. Bilgiler Nasıl Kullanılır?</h2>
-        <p>Toplanan bilgiler şu amaçlarla kullanılır:</p>
-        <ul>
-          <li>Ziyaretçi taleplerine cevap vermek (ör. telefon veya e-posta ile gelen sorular).</li>
-          <li>Hizmetlerimizi ve web sitemizin işleyişini iyileştirmek.</li>
-          <li>Site güvenliğini sağlamak ve kötüye kullanımı engellemek.</li>
-          <% if (site.adsenseId) { %>
-            <li>Google AdSense vb. reklam hizmetleri aracılığıyla reklam göstermek.</li>
-          <% } %>
-          <% if (site.analyticsKullan) { %>
-            <li>Google Analytics vb. araçlarla anonim olarak kullanım analizleri gerçekleştirmek.</li>
-          <% } %>
-        </ul>
-      </section>
+            <h2>Kullandığımız dış hizmetler</h2>
+            <ul>
+                <li><strong>GitHub Pages:</strong> Sitemiz bu hizmet üzerinde yayınlanır. GitHub, güvenlik amacıyla ziyaretçilerin IP adresini kaydedebilir. Ayrıntılar <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildiriminde</a> yer alır.</li>
+                <li><strong>Google Haritalar:</strong> İletişim sayfamızdaki harita Google'dan yüklenir. Bu sırada Google IP adresinizi alır ve çerez kullanabilir. Ayrıntılar <a href="https://policies.google.com/privacy?hl=tr">Google gizlilik politikasında</a> yer alır.</li>
+                <li><strong>WhatsApp, Instagram ve Facebook:</strong> Sitemizde bu hizmetlere yalnızca bağlantı vardır. Bağlantıya bastığınızda ilgili hizmetin kendi kuralları geçerli olur.</li>
+            </ul>
 
-      <section>
-        <h2>3. Çerezler (Cookies)</h2>
-        <p>Çerezler, kullanıcı deneyimini iyileştirmek için tarayıcınıza yerleştirilen küçük metin dosyalarıdır. Kullanıcılar çerezleri tarayıcı ayarlarından engelleyebilir veya silebilir; ancak bunun bazı site özelliklerinin çalışmasını etkileyebileceğini unutmayın.</p>
-        <p>Eğer kullandığımız üçüncü taraf hizmetleri (ör. Google) çerez kullanıyorsa, bu çerezler üçüncü taraf politikalarına tabidir.</p>
-      </section>
+            <h2>Bize yazdığınızda ya da aradığınızda</h2>
+            <p>Telefon, WhatsApp veya e-posta ile paylaştığınız bilgileri sorunuzu yanıtlamak ve okul gezisi ya da kayıt görüşmesi için kullanırız. Kimlik numarası, sağlık bilgisi ve banka bilgisi gibi hassas bilgileri bu yollarla göndermemenizi öneririz.</p>
 
-      <section>
-        <h2>4. Üçüncü Taraf Hizmet Sağlayıcılar</h2>
-        <p>Web sitemiz, bazı üçüncü taraf hizmetleri kullanabilir. Bu hizmetler kendi gizlilik politikalarına sahiptir ve bu hizmetlerin nasıl veri işlediğini ilgili sağlayıcının politikalarından öğrenebilirsiniz.</p>
-        <ul>
-          <% if (site.analyticsKullan) { %>
-            <li>Google Analytics — site trafiğini anonim olarak analiz etmek için kullanılmaktadır.</li>
-          <% } %>
-          <% if (site.adsenseId) { %>
-            <li>Google AdSense — sitede reklam göstermek için kullanılabilir. Google'ın reklam ve kişiselleştirme ayarları için kullanıcılar <a href="https://adssettings.google.com" target="_blank" rel="noopener">reklam ayarlarını</a> kontrol edebilir.</li>
-          <% } %>
-        </ul>
-      </section>
-
-      <section>
-        <h2>5. Bilgi Güvenliği</h2>
-        <p>Toplanan kişisel veriler uygun güvenlik önlemleri ile saklanır. Ancak internet üzerinden veri iletimi tamamen güvenli olmayabilir; bu nedenle hassas bilgileri (ör. kimlik numarası, banka bilgileri vb.) site üzerinden paylaşmamanızı öneririz.</p>
-      </section>
-
-      <section>
-        <h2>6. Kullanıcının Hakları</h2>
-        <p>Kullanıcılar; kişisel verilerine erişme, düzeltme, silme ve işlemeye itiraz etme haklarına sahiptir. Bu talepler için lütfen iletişime geçin:</p>
-        <p><strong>E-posta:</strong> <%= site.eposta %><br><strong>Telefon:</strong> <%= site.telefonlar[0].yazi %></p>
-        <% if (site.adres) { %>
-          <p><strong>Adres:</strong> <%= site.adres %></p>
-        <% } %>
-      </section>
-
-      <section>
-        <h2>7. İletişim</h2>
-        <p>Bu gizlilik politikası veya kişisel verilerinizle ilgili talepleriniz için bize aşağıdaki yöntemlerle ulaşabilirsiniz:</p>
-        <ul>
-          <li>E-posta: <a href="mailto:<%= site.eposta %>"><%= site.eposta %></a></li>
-          <li>Telefon: <%= site.telefonlar[0].yazi %></li>
-          <% if (site.adres) { %><li>Adres: <%= site.adres %></li><% } %>
-        </ul>
-      </section>
-
-      <p>Bu sayfada yapılan değişiklikler sayfanın üst kısmındaki "Son güncelleme" tarihine yansıtılacaktır.</p>
+            <h2>Haklarınız</h2>
+            <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenebilir, düzeltilmesini ya da silinmesini isteyebilirsiniz. Bunun için bize ulaşın:</p>
+            <ul>
+                <li>E-posta: <a href="mailto:<%= site.eposta %>"><%= site.eposta %></a></li>
+                <li>Telefon: <a href="tel:<%= site.telefonlar[0].numara %>"><%= site.telefonlar[0].yazi %></a></li>
+                <li>Adres: <%= site.adres %></li>
+            </ul>
         </div>
     </main>
-
-    <!-- Basit çerez onayı (cookie consent) - Opsiyonel -->
-    <div id="cookieConsent" class="cerez" hidden>
-      <div>
-        <strong><%= site.ad %></strong> çerezleri ve benzeri teknolojileri kullanır. Bu, site deneyimini geliştirmek ve analiz/reklam amaçlıdır.
-      </div>
-      <div class="dugmeler">
-        <button id="declineCookies" type="button" class="dugme cizgili">Reddet</button>
-        <button id="acceptCookies" type="button" class="dugme">Kabul Et</button>
-      </div>
-    </div>
-
-    <script>
-      // Basit cookie helper
-      function setCookie(name, value, days) {
-        var expires = "";
-        if (days) {
-          var date = new Date();
-          date.setTime(date.getTime() + (days*24*60*60*1000));
-          expires = "; expires=" + date.toUTCString();
-        }
-        document.cookie = name + "=" + (value || "")  + expires + "; path=/";
-      }
-      function getCookie(name) {
-        var nameEQ = name + "=";
-        var ca = document.cookie.split(';');
-        for(var i=0;i < ca.length;i++) {
-          var c = ca[i];
-          while (c.charAt(0)==' ') c = c.substring(1,c.length);
-          if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
-        }
-        return null;
-      }
-
-      (function(){
-        var consent = getCookie('site_cookie_consent');
-        if (!consent) {
-          document.getElementById('cookieConsent').hidden = false;
-        }
-        document.getElementById('acceptCookies').addEventListener('click', function(){
-          setCookie('site_cookie_consent','accepted',365);
-          document.getElementById('cookieConsent').hidden = true;
-          // Eğer analytics veya adsense kodu varsa burada etkinleştirme yapılabilir
-          // örn: loadAnalytics();
-        });
-        document.getElementById('declineCookies').addEventListener('click', function(){
-          setCookie('site_cookie_consent','declined',365);
-          document.getElementById('cookieConsent').hidden = true;
-        });
-      })();
-    </script>
     <%- include("partials/footer") %>
 </body>
 
