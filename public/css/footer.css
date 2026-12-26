@@ -72,6 +72,8 @@
 
 .footer-contact a {
     color: rgba(255, 255, 255, 0.7);
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .footer-contact a:hover {

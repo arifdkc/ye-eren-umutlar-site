@@ -175,3 +175,12 @@ a:hover {
     align-items: flex-start;
   }
 }
+
+pre.notice {
+  white-space: pre-wrap;
+}
+
+pre.notice,
+section a {
+  overflow-wrap: anywhere;
+}

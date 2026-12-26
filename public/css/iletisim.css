@@ -44,7 +44,7 @@
 
 .contact {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 330px);
+    grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 330px));
     justify-content: center;
     gap: 30px;
 }
@@ -87,6 +87,11 @@
     font-size: 24px;
     margin-right: 20px;
     flex-shrink: 0;
+}
+
+.info-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .info-content h3 {
@@ -217,7 +222,7 @@
     }
 
     .contact {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .info-card {
