@@ -30,7 +30,21 @@
                     <p>Deneyimli öğretmenlerimiz, sevgiyle rehberlik ederek her çocuğun potansiyelini keşfetmesine yardımcı oluyor. Çünkü biliyoruz ki mutlu çocuklar, mutlu bir geleceğin temelidir.</p>
                     <a class="devam" href="hakkimizda">Bizi tanıyın <%- include("partials/ikon", { ikon: "ok" }) %></a>
                 </div>
-                <img class="resim" src="images/cizim-oda.webp" alt="Ahşap masa, oyuncaklar ve abaküs bulunan aydınlık bir sınıf çizimi" width="1200" height="670" loading="lazy">
+                <img class="resim" src="images/okul-sinif.webp" alt="Ahşap masalar ve yeşil sandalyeler bulunan aydınlık sınıfımız" width="960" height="720" loading="lazy">
+            </div>
+        </section>
+
+        <section class="bant krem">
+            <div class="kap">
+                <div class="bolum-ust">
+                    <h2>Okulumuzdan</h2>
+                    <a class="devam" href="okulumuz">Tüm fotoğraflar <%- include("partials/ikon", { ikon: "ok" }) %></a>
+                </div>
+                <div class="galeri">
+                    <figure><img src="images/okul-bahce.webp" alt="Kaydıraklar, oyuncak araçlar ve renkli flamalarla bahçemiz" width="960" height="720" loading="lazy"><figcaption>Bahçemiz</figcaption></figure>
+                    <figure><img src="images/okul-atolye.webp" alt="Yazı tahtası ve uzun masa bulunan ahşap açık hava atölyesi" width="960" height="720" loading="lazy"><figcaption>Ahşap atölyemiz</figcaption></figure>
+                    <figure><img src="images/okul-giris.webp" alt="Hoş geldiniz yazılı kemer ve kırmızı halıyla okul girişi" width="825" height="1100" loading="lazy"><figcaption>Girişimiz</figcaption></figure>
+                </div>
             </div>
         </section>
 
@@ -76,7 +90,7 @@
                 <h2>Sık sorulan sorular</h2>
                 <details>
                     <summary>Okulu gezebilir miyiz?</summary>
-                    <p>Evet. Size uygun günü kararlaştırmak için <a href="<%= site.geziAdresi %>">WhatsApp'tan yazın</a> ya da <a href="tel:<%= site.telefonlar[0].numara %>"><%= site.telefonlar[0].yazi %></a> numarasını arayın.</p>
+                    <p>Evet. Size uygun günü kararlaştırmak için <a href="<%= site.geziAdresi %>">WhatsApp'tan yazın</a> ya da <a href="tel:<%= site.telefonlar[0].numara %>"><%= site.telefonlar[0].yazi %></a> numarasını arayın. Gelmeden önce <a href="okulumuz">fotoğraflarımıza</a> bakabilirsiniz.</p>
                 </details>
                 <details>
                     <summary>Hangi gün ve saatlerde açıksınız?</summary>

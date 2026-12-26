@@ -71,7 +71,8 @@ const okulVerisi = {
   "@type": "Preschool",
   name: site.ad,
   url: `${site.adresUrl}/`,
-  image: `${site.adresUrl}/images/paylasim.jpg`,
+  image: `${site.adresUrl}/images/okul-bahce.webp`,
+  logo: `${site.adresUrl}/images/logo.webp`,
   telephone: site.telefonlar[0].numara,
   email: site.eposta,
   address: {
@@ -120,6 +121,7 @@ async function derle() {
 
   await sayfaYaz("index", "index", { baslik: `${site.ad} | Demirtaş, Osmangazi, Bursa` }, { yazilar });
   await sayfaYaz("blogs", "blogs", { baslik: `Blog | ${site.kisaAd}`, aciklama: "Çocuk gelişimi, eğitim yaklaşımları ve anaokulu hayatı üzerine yazılar." }, { yazilar });
+  await sayfaYaz("okulumuz", "okulumuz", { baslik: `Okulumuz | ${site.kisaAd}`, aciklama: "Yeşeren Umutlar Anaokulu'nun bahçesi, ahşap atölyesi, sınıfı ve girişinden fotoğraflar. Demirtaş, Osmangazi, Bursa." });
   await sayfaYaz("hakkimizda", "hakkimizda", { baslik: `Hakkımızda | ${site.kisaAd}`, aciklama: "Yeşeren Umutlar Anaokulu'nun oyun temelli eğitim anlayışı, öğretmen kadrosu ve hedefleri." });
   await sayfaYaz("iletisim", "iletisim", { baslik: `İletişim | ${site.kisaAd}`, aciklama: `${site.kisaAd} adres, telefon, e-posta ve çalışma saatleri. ${site.adres}` });
   await sayfaYaz("gizlilik-politikasi", "gizlilik-politikasi", { baslik: `Gizlilik Politikası | ${site.kisaAd}` });
@@ -152,7 +154,7 @@ async function derle() {
     );
   }
 
-  const adresler = ["", "blogs", "hakkimizda", "iletisim", "gizlilik-politikasi", ...yazilar.map((y) => y.adres)];
+  const adresler = ["", "okulumuz", "blogs", "hakkimizda", "iletisim", "gizlilik-politikasi", ...yazilar.map((y) => y.adres)];
   fs.writeFileSync(
     path.join(DIST, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${adresler

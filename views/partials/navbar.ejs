@@ -1,10 +1,10 @@
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust">
     <div class="kap">
-        <a class="logo" href="./"><img src="images/logo.webp" alt="<%= site.kisaAd %> ana sayfa" width="1200" height="226"></a>
+        <a class="logo" href="./"><img src="images/logo-amblem.webp" alt="" width="192" height="192"> <span>Özel Yeşeren Umutlar <small>Anaokulu</small></span></a>
         <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu"><%- include("ikon", { ikon: "menu" }) %> Menü</button>
         <nav id="menu" aria-label="Ana menü">
-            <% [["", "Ana Sayfa"], ["blogs", "Blog"], ["hakkimizda", "Hakkımızda"], ["iletisim", "İletişim"]].forEach(([adres, ad]) => { %>
+            <% [["", "Ana Sayfa"], ["okulumuz", "Okulumuz"], ["blogs", "Blog"], ["hakkimizda", "Hakkımızda"], ["iletisim", "İletişim"]].forEach(([adres, ad]) => { %>
             <a href="<%= adres || "./" %>"<%- sayfa.bolum === adres ? ' aria-current="page"' : "" %>><%= ad %></a>
             <% }) %>
             <a class="dugme" href="tel:<%= site.telefonlar[0].numara %>"><%- include("ikon", { ikon: "telefon" }) %> <%= site.telefonlar[0].yazi %></a>
