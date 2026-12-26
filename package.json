@@ -1,21 +1,20 @@
 {
-  "description": "",
+  "name": "yeseren-umutlar-site",
+  "private": true,
+  "description": "Özel Yeşeren Umutlar Anaokulu tanıtım ve blog sitesi",
+  "scripts": {
+    "build": "node build.js",
+    "onizle": "node build.js && serve dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.4",
-    "bcrypt": "^6.0.0",
-    "cloudinary": "^1.41.3",
-    "connect-mongo": "^5.1.0",
-    "cookie-parser": "^1.4.7",
-    "dotenv": "^17.2.1",
-    "ejs": "^3.1.10",
-    "express": "^5.1.0",
-    "express-session": "^1.18.2",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.17.2",
-    "multer": "^2.0.2",
-    "multer-storage-cloudinary": "^4.0.0"
+    "ejs": "^7.0.2",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.2.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "serve": "^14.2.8"
   }
 }
