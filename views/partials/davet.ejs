@@ -1,0 +1,12 @@
+<section class="davet">
+    <div class="kap">
+        <div>
+            <h2>Okulumuzu yakından tanıyın</h2>
+            <p>Sorularınız için bizi arayın ya da WhatsApp'tan yazın. <%= site.calismaSaatleri[0].gun %> <%= site.calismaSaatleri[0].saat %> arasında buradayız.</p>
+        </div>
+        <div class="dugmeler">
+            <a class="dugme acik" href="tel:<%= site.telefonlar[0].numara %>"><%- include("ikon", { ikon: "telefon" }) %> <%= site.telefonlar[0].yazi %></a>
+            <a class="dugme cizgili" href="https://wa.me/<%= site.whatsapp %>"><%- include("ikon", { ikon: "whatsapp" }) %> WhatsApp'tan yazın</a>
+        </div>
+    </div>
+</section>

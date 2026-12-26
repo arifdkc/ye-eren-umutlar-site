@@ -3,30 +3,43 @@
 
 <head>
     <%- include("partials/head") %>
-        <link rel="stylesheet" href="css/hakkimizda.css">
 </head>
 
 <body>
-    <!-- Header -->
     <%- include("partials/navbar") %>
-    <section>
-        <div class="hakkımızda">
-            <h1>H A K K I M I Z D A</h1>
-        </div>
-        <div class="container-hakkımızda">
-            <div class="hakkımızda-metin">
-                <p>Yeşeren Umutlar Anaokulu olarak, çocuklarımızın sevgi dolu bir ortamda güvenle büyümesini ve öğrenmesini sağlamak için buradayız. En değerli varlıklarınızı emanet ettiğinizin bilinciyle, her çocuğa özel ilgi gösteriyor; onların fiziksel, zihinsel, duygusal ve sosyal gelişimlerini bütüncül bir yaklaşımla destekliyoruz.</p>
-                <p>Oyun temelli eğitim anlayışımızla, öğrenmeyi keyifli hale getiriyor; merak eden, keşfeden, kendini özgürce ifade edebilen bireyler yetiştiriyoruz. Alanında deneyimli, sevgi dolu öğretmen kadromuzla, çocuklarımızın ilk eğitim yolculuklarını unutulmaz ve verimli bir deneyime dönüştürüyoruz.</p>
-                <p>Yeşeren Umutlar Anaokulu olarak hedefimiz; güçlü temeller üzerinde yükselen, mutlu, özgüvenli ve sorumluluk sahibi bireylerin yetişmesine katkı sağlamaktır. Her çocuğun eşsiz bir dünyası olduğuna inanıyor, onların bireysel farklılıklarına saygı duyuyoruz.</p>
-                <p>Çocuklarımıza sağlıklı, güvenli ve ilham verici bir eğitim ortamı sunarken, velilerimizle güçlü bir iletişim ve iş birliği içinde ilerliyoruz. Çünkü biz, büyük umutların küçük adımlarla başladığını biliyoruz.</p>
+    <main id="icerik">
+        <section class="sayfa-ust">
+            <div class="kap">
+                <h1>Büyük umutlar küçük adımlarla başlar</h1>
+                <p>Yeşeren Umutlar Anaokulu olarak, çocuklarımızın sevgi dolu bir ortamda güvenle büyümesini ve öğrenmesini sağlamak için buradayız.</p>
             </div>
-            <img src="images/egitim-kadro.webp" alt="Yeşeren Umutlar Anaokulu eğitim kadrosu tanıtım görseli">
-        </div>
-    </section>
-
-<%- include("partials/footer") %>
- 
-<script src="js/scripts.js"></script>
+        </section>
+        <section class="kadro">
+            <img src="images/cizim-sinif.webp" alt="Yazı tahtasının önünde öğretmen, resim yapan bir çocuk ve çocuğuyla gelen bir aile" width="1024" height="483">
+        </section>
+        <section class="bant">
+            <div class="kap maddeler">
+                <div>
+                    <h2>Her çocuğa özel ilgi</h2>
+                    <p>En değerli varlıklarınızı emanet ettiğinizin bilinciyle, her çocuğa özel ilgi gösteriyor; onların fiziksel, zihinsel, duygusal ve sosyal gelişimlerini bütüncül bir yaklaşımla destekliyoruz.</p>
+                </div>
+                <div>
+                    <h2>Oyun temelli eğitim</h2>
+                    <p>Oyun temelli eğitim anlayışımızla, öğrenmeyi keyifli hale getiriyor; merak eden, keşfeden, kendini özgürce ifade edebilen bireyler yetiştiriyoruz. Alanında deneyimli, sevgi dolu öğretmen kadromuzla, çocuklarımızın ilk eğitim yolculuklarını unutulmaz ve verimli bir deneyime dönüştürüyoruz.</p>
+                </div>
+                <div>
+                    <h2>Hedefimiz</h2>
+                    <p>Hedefimiz; güçlü temeller üzerinde yükselen, mutlu, özgüvenli ve sorumluluk sahibi bireylerin yetişmesine katkı sağlamaktır. Her çocuğun eşsiz bir dünyası olduğuna inanıyor, onların bireysel farklılıklarına saygı duyuyoruz.</p>
+                </div>
+                <div>
+                    <h2>Ailelerle birlikte</h2>
+                    <p>Çocuklarımıza sağlıklı, güvenli ve ilham verici bir eğitim ortamı sunarken, velilerimizle güçlü bir iletişim ve iş birliği içinde ilerliyoruz.</p>
+                </div>
+            </div>
+        </section>
+        <%- include("partials/davet") %>
+    </main>
+    <%- include("partials/footer") %>
 </body>
 
 </html>

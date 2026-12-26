@@ -6,7 +6,7 @@ Anaokulunun tanıtım ve blog sitesi. Kullanıcı girişi, veritabanı ve sunucu
 
 Bilgisayara bir şey kurmadan, GitHub sitesinden yapılabilir:
 
-1. `public/images` klasörüne kapak görselini yükleyin (**Add file > Upload files**). Dosya adında boşluk ve Türkçe karakter kullanmayın.
+1. `public/images` klasörüne kapak görselini yükleyin (**Add file > Upload files**). Yatay bir görsel seçin (en uygunu 1200x675). Dosya adında boşluk ve Türkçe karakter kullanmayın.
 2. `content/blog` klasöründe **Add file > Create new file** ile bir dosya açın. Dosya adı yazının adresi olur: `okula-uyum.md` dosyası `/blog-okula-uyum` adresinde yayınlanır.
 3. Aşağıdaki şablonu doldurup **Commit changes** düğmesine basın.
 
@@ -32,9 +32,10 @@ Yazı ana sayfaya, blog listesine ve site haritasına kendiliğinden eklenir. Si
 
 ## Diğer değişiklikler
 
-- Telefon, adres, e-posta ve sosyal medya: `site.config.js`
+- Telefon, adres, e-posta, çalışma saatleri ve sosyal medya: `site.config.js`
 - Sayfa metinleri: `views/`
-- Görünüm: `public/css/`
+- Görünüm: `public/css/tema.css`. Renkler ve yazı tipleri dosyanın en başındadır, bütün sayfalar bu dosyayı kullanır.
+- Blog kapaklarının düzenlenebilir çizimleri: `cizimler/`
 
 ## Bilgisayarda çalıştırmak
 

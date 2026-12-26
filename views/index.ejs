@@ -7,117 +7,73 @@
 
 <body>
     <%- include("partials/navbar") %>
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <h1>Yeşeren Umutlarla Büyüyen Çocuklar</h1>
-                    <p>Anaokulumuzda gerçekleştirdiğimiz eğlenceli ve eğitici etkinliklerimizi keşfedin. Çocuklarımızın
-                        yaratıcılıklarını nasıl geliştirdiğimizi görün.</p>
-                    <a href="#blog" class="btn">Yazılarımızı Okuyun</a>
+    <main id="icerik">
+        <section class="kahraman">
+            <div class="kap">
+                <div>
+                    <h1>Yeşeren umutlarla büyüyen çocuklar</h1>
+                    <p>Sevgi, güven ve eğlence dolu bir ortamda, minik kalplerin büyük hayaller kurmasını sağlıyoruz.</p>
+                    <div class="dugmeler">
+                        <a class="dugme" href="iletisim">Bize ulaşın</a>
+                        <a class="dugme cizgili" href="blogs">Yazılarımızı okuyun</a>
+                    </div>
                 </div>
+                <img src="images/cizim-okul.webp" alt="Anaokulu binasının önünde neşeyle zıplayan iki çocuk" width="1200" height="600" fetchpriority="high">
             </div>
         </section>
-        <!-- Blog Section -->
-        <section class="blog-section">
-            <div class="container">
-                <div class="section-title">
 
-                    <h2>YEŞEREN UMUTLAR ANAOKULU</h2>
-                    <p>Bilgiye değer veren, sorgulayan ve üretken bireyler yetiştirmeyi amaçlıyoruz. Vizyonumuz; çağın
-                        gerektirdiği donanımlara sahip, özgüveni yüksek bireyler yetiştirmek. Misyonumuz; sevgi dolu bir
-                        ortamda, akademik başarı kadar karakter gelişimine de önem veren bir eğitim sunmaktır.
-
-                    </p>
+        <section class="bant">
+            <div class="kap iki">
+                <div>
+                    <h2>Oyunla öğreniyor, sevgiyle büyüyoruz</h2>
+                    <p>Anaokulumuzda her çocuğun bireysel gelişimini destekleyerek, öğrenmeyi keyifli hale getiriyoruz. Oyun temelli eğitim anlayışımızla, çocukların sosyal, duygusal ve bilişsel becerilerini güçlendiriyoruz.</p>
+                    <p>Deneyimli öğretmenlerimiz, sevgiyle rehberlik ederek her çocuğun potansiyelini keşfetmesine yardımcı oluyor. Çünkü biliyoruz ki mutlu çocuklar, mutlu bir geleceğin temelidir.</p>
+                    <a class="devam" href="hakkimizda">Bizi tanıyın <%- include("partials/ikon", { ikon: "ok" }) %></a>
                 </div>
-                <div class="blog-grid">
-                    <!-- Blog Card 1 -->
-                    <div class="blog-card">
-                        <img src="images/afis-3.webp" alt="Yeşeren Umutlar Anaokulu tanıtım görseli" loading="lazy">
-                        <div class="blog-content">
+                <img class="resim" src="images/cizim-oda.webp" alt="Ahşap masa, oyuncaklar ve abaküs bulunan aydınlık bir sınıf çizimi" width="1200" height="670" loading="lazy">
+            </div>
+        </section>
 
-                            <h3> Her Çocuk Bir Değerdir</h3>
-                            <p>Her çocuğun farklı yeteneklerle doğduğuna inanıyoruz. Vizyonumuz, bu potansiyeli en iyi
-                                şekilde ortaya çıkarmak. Misyonumuz ise, sevgiyle öğrenmeyi teşvik eden, güvenli ve
-                                ilham
-                                verici bir öğrenme ortamı sunmaktır. Eğitimin merkezine çocuğu koyuyoruz.</p>
-
-                        </div>
+        <section class="bant yesil">
+            <div class="kap">
+                <div class="degerler-ust">
+                    <h2>Her çocuk farklıdır, her çocuk değerlidir</h2>
+                    <img src="images/cizim-cocuklar.webp" alt="El ele tutuşmuş üç çocuk" width="760" height="356" loading="lazy">
+                </div>
+                <div class="degerler">
+                    <div>
+                        <h3>Her çocuk bir değerdir</h3>
+                        <p>Her çocuğun farklı yeteneklerle doğduğuna inanıyor, bu potansiyeli en iyi şekilde ortaya çıkarmayı amaçlıyoruz. Eğitimin merkezine çocuğu koyuyoruz.</p>
                     </div>
-
-                    <!-- Blog Card 2 -->
-                    <div class="blog-card">
-                        <img src="images/afis-1.webp" alt="Yeşeren Umutlar Anaokulu tanıtım görseli" loading="lazy">
-                        <div class="blog-content">
-
-                            <h3>Yarının Liderleri Burada Yetişiyor</h3>
-                            <p>Akademik mükemmeliyetin yanı sıra; liderlik, empati ve sorumluluk bilincini ön planda
-                                tutuyoruz. Vizyonumuz; evrensel değerlere sahip, kendini ifade edebilen bireyler
-                                yetiştirmek. Misyonumuz, çağdaş, yenilikçi ve çok yönlü eğitimle öğrencilerimizi
-                                geleceğe
-                                hazırlamaktır.</p>
-
-                        </div>
+                    <div>
+                        <h3>Yarının liderleri burada yetişiyor</h3>
+                        <p>Liderlik, empati ve sorumluluk bilincini ön planda tutuyoruz. Evrensel değerlere sahip, kendini ifade edebilen bireyler yetiştiriyoruz.</p>
                     </div>
-
-                    <!-- Blog Card 3 -->
-                    <div class="blog-card">
-                        <img src="images/afis-2.webp" alt="Yeşeren Umutlar Anaokulu tanıtım görseli" loading="lazy">
-                        <div class="blog-content">
-
-                            <h3> Sevgiyle Büyüyen Bilgi</h3>
-                            <p>Eğitimde sevgi ve anlayışı temel alıyoruz. Vizyonumuz; mutlu bireylerin yetiştiği bir
-                                okul
-                                ortamı yaratmak. Misyonumuz; akademik başarının yanında duygusal zekâ, sosyal gelişim ve
-                                yaratıcılığı da destekleyen bir eğitim anlayışı sunmaktır.</p>
-
-                        </div>
+                    <div>
+                        <h3>Sevgiyle büyüyen bilgi</h3>
+                        <p>Eğitimde sevgi ve anlayışı temel alıyoruz. Duygusal zekâyı, sosyal gelişimi ve yaratıcılığı birlikte destekliyoruz.</p>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- Newsletter Section -->
-        <section class="newsletter">
-            <h3>Yeşeren Umutlar Anaokulu</h3>
-            <div class="container newsletter-container">
 
-
-                <img src="images/afis-5.webp" alt="Yeşeren Umutlar Anaokulu tanıtım görseli" height="570" width="570" loading="lazy">
-
-                <p>Sevgi, güven ve eğlence dolu bir ortamda, minik kalplerin büyük hayaller kurmasını sağlıyoruz.
-                    Anaokulumuzda her çocuğun bireysel gelişimini destekleyerek, öğrenmeyi keyifli hale getiriyoruz.
-                    Oyun temelli eğitim anlayışımızla, çocukların sosyal, duygusal ve bilişsel becerilerini
-                    güçlendiriyoruz.
-                    Deneyimli öğretmenlerimiz, sevgiyle rehberlik ederek her çocuğun potansiyelini keşfetmesine yardımcı
-                    oluyor.
-                    Doğayla iç içe, güvenli ve sıcak bir ortamda, geleceğin parlak yıldızlarını yetiştiriyoruz.
-                    Çünkü biliyoruz ki mutlu çocuklar, mutlu bir geleceğin temelidir! 🌈✨</p>
-
-
-            </div>
-            <a href="hakkimizda" class="btn">Hakkımızda</a>
-        </section>
-        <section class="blog-section">
-            <div class="container" id="blog">
-                <div class="section-title">
-                    <h2>BLOG</h2>
-                    <p>Anaokulumuzda gerçekleştirdiğimiz en son etkinliklerden bazılarını keşfedin. Çocuklarımızın
-                        eğlenirken öğrendikleri anları paylaşıyoruz.</p>
+        <section class="bant" id="blog">
+            <div class="kap">
+                <div class="bolum-ust">
+                    <h2>Aileler için yazılar</h2>
+                    <a class="devam" href="blogs">Tüm yazılar <%- include("partials/ikon", { ikon: "ok" }) %></a>
                 </div>
-                <div class="blog-grid">
+                <div class="kartlar one-cikan">
                     <% yazilar.slice(0, 3).forEach(yazi => { %>
                     <%- include("partials/blog-kart", { yazi, baslikEtiketi: "h3" }) %>
                     <% }) %>
                 </div>
-                <div class="blog-button">
-                    <a href="blogs" class="blog-btn">Bloglar</a>
-                </div>
             </div>
         </section>
-        <%- include("partials/footer") %>
 
-
-            <script src="js/scripts.js"></script>
+        <%- include("partials/davet") %>
+    </main>
+    <%- include("partials/footer") %>
 </body>
 
 </html>

@@ -1,35 +1,31 @@
-<meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= sayfa.baslik %></title>
-    <meta name="description" content="<%= sayfa.aciklama %>" />
-    <meta name="author" content="<%= site.kisaAd %>" />
-    <link rel="canonical" href="<%= sayfa.url %>" />
+    <meta name="description" content="<%= sayfa.aciklama %>">
+    <meta name="author" content="<%= site.kisaAd %>">
+    <meta name="theme-color" content="#fff7e6">
+    <link rel="canonical" href="<%= sayfa.url %>">
 
     <!-- Favicon -->
-    <link rel="icon" href="images/favicon-32x32.png" type="image/png" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <link rel="manifest" href="images/site.webmanifest" />
+    <link rel="icon" href="images/favicon-32x32.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="images/site.webmanifest">
 
     <!-- Sosyal medya paylaşımı -->
-    <meta property="og:type" content="<%= sayfa.tur %>" />
-    <meta property="og:locale" content="tr_TR" />
-    <meta property="og:site_name" content="<%= site.ad %>" />
-    <meta property="og:title" content="<%= sayfa.baslik %>" />
-    <meta property="og:description" content="<%= sayfa.aciklama %>" />
-    <meta property="og:url" content="<%= sayfa.url %>" />
-    <meta property="og:image" content="<%= sayfa.gorselUrl %>" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="<%= sayfa.tur %>">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="<%= site.ad %>">
+    <meta property="og:title" content="<%= sayfa.baslik %>">
+    <meta property="og:description" content="<%= sayfa.aciklama %>">
+    <meta property="og:url" content="<%= sayfa.url %>">
+    <meta property="og:image" content="<%= sayfa.gorselUrl %>">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Yazı tipleri ve ikonlar -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/root.css">
-    <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/footer.css">
+    <!-- Tüm sitenin ortak teması -->
+    <link rel="preload" href="fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/tema.css">
+    <script src="js/scripts.js" defer></script>
 
     <!-- Yapısal veri (Google) -->
     <script type="application/ld+json"><%- sayfa.jsonLd %></script>

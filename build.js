@@ -13,6 +13,17 @@ const GORSELLER = path.join(KOK, "public", "images");
 const markdown = markdownIt({ html: true, linkify: true });
 const tarihBicimi = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+// Ara başlıklara (h2) adres verir ve "Bu yazıda" listesini çıkarır.
+function basliklariIsle(html) {
+  const basliklar = [];
+  const icerik = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_, nitelik, ic) => {
+    const id = `bolum-${basliklar.length + 1}`;
+    basliklar.push({ id, html: ic.replace(/<[^>]+>/g, "").trim() });
+    return `<h2${nitelik.replace(/\s+id="[^"]*"/, "")} id="${id}">${ic}</h2>`;
+  });
+  return { icerik, basliklar };
+}
+
 function yaziyiOku(dosya) {
   const hata = (mesaj) => new Error(`content/blog/${dosya}: ${mesaj}`);
   const { name, ext } = path.parse(dosya);
@@ -33,6 +44,10 @@ function yaziyiOku(dosya) {
     if (!fs.existsSync(path.join(GORSELLER, resim))) throw hata(`public/images/${resim} bulunamadı`);
   }
 
+  const govde = ext === ".md" ? `<section class="article-section">${markdown.render(content)}</section>` : content;
+  const { icerik, basliklar } = basliklariIsle(govde);
+  const kelime = icerik.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+
   return {
     baslik: data.baslik,
     ozet: data.ozet,
@@ -43,7 +58,9 @@ function yaziyiOku(dosya) {
     tarihIso: tarih.toISOString().slice(0, 10),
     tarihYazi: tarihBicimi.format(tarih),
     adres: `blog-${name}`,
-    icerik: ext === ".md" ? `<section class="article-section">${markdown.render(content)}</section>` : content,
+    icerik,
+    basliklar,
+    okumaSuresi: Math.max(1, Math.ceil(kelime / 200)),
   };
 }
 
@@ -78,6 +95,7 @@ async function sayfaYaz(sablon, dosyaAdi, sayfa, veri = {}) {
       gorselUrl: `${site.adresUrl}/images/paylasim.jpg`,
       jsonLd: jsonLd(okulVerisi),
       reklam: false,
+      bolum: adres,
       ...sayfa,
       url: `${site.adresUrl}/${adres}`,
     },
@@ -106,7 +124,9 @@ async function derle() {
   await sayfaYaz("gizlilik-politikasi", "gizlilik-politikasi", { baslik: `Gizlilik Politikası | ${site.kisaAd}` });
   await sayfaYaz("404", "404", { baslik: "Sayfa Bulunamadı" });
 
-  for (const yazi of yazilar) {
+  for (const [sira, yazi] of yazilar.entries()) {
+    // Okunan yazıdan sonra gelen üç yazı; liste bitince başa döner.
+    const digerleri = [...yazilar.slice(sira + 1), ...yazilar.slice(0, sira)].slice(0, 3);
     const gorselUrl = `${site.adresUrl}/images/${yazi.gorsel}`;
     await sayfaYaz(
       "blog-yazi",
@@ -115,6 +135,7 @@ async function derle() {
         baslik: `${yazi.baslik} | ${site.kisaAd}`,
         aciklama: yazi.ozet,
         tur: "article",
+        bolum: "blogs",
         gorselUrl,
         jsonLd: jsonLd({
           "@type": "BlogPosting",
@@ -126,7 +147,7 @@ async function derle() {
           publisher: { "@type": "Preschool", name: site.ad },
         }),
       },
-      { yazi }
+      { yazi, digerleri }
     );
   }
 

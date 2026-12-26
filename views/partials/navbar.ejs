@@ -1,25 +1,13 @@
-<header class="main-header">
-    <div class="container header-container">
-        <div class="logo">
-            <a href="./">
-                <img src="images/logo.webp" alt="<%= site.kisaAd %> Logo" width="300" height="80">
-            </a>
-        </div>
-        <button class="mobile-menu-button" aria-label="Menüyü aç veya kapat">
-            <i class="fas fa-bars"></i>
-        </button>
-        <nav class="main-nav">
-            <ul class="contact-info">
-                <li><a href="mailto:<%= site.eposta %>"><i class="fas fa-envelope"></i> <%= site.eposta %></a></li>
-                <li><a href="tel:<%= site.telefonlar[0].numara %>"><i class="fas fa-phone"></i> <%= site.telefonlar[0].yazi %></a></li>
-                <li class="social-icons"><%- include("sosyal") %></li>
-            </ul>
-            <ul class="nav-links">
-                <li><a href="./">Ana Sayfa</a></li>
-                <li><a href="blogs">Blog</a></li>
-                <li><a href="hakkimizda">Hakkımızda</a></li>
-                <li><a href="iletisim">İletişim</a></li>
-            </ul>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+    <div class="kap">
+        <a class="logo" href="./"><img src="images/logo.webp" alt="<%= site.kisaAd %> ana sayfa" width="1200" height="226"></a>
+        <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu"><%- include("ikon", { ikon: "menu" }) %> Menü</button>
+        <nav id="menu" aria-label="Ana menü">
+            <% [["", "Ana Sayfa"], ["blogs", "Blog"], ["hakkimizda", "Hakkımızda"], ["iletisim", "İletişim"]].forEach(([adres, ad]) => { %>
+            <a href="<%= adres || "./" %>"<%- sayfa.bolum === adres ? ' aria-current="page"' : "" %>><%= ad %></a>
+            <% }) %>
+            <a class="dugme" href="tel:<%= site.telefonlar[0].numara %>"><%- include("ikon", { ikon: "telefon" }) %> <%= site.telefonlar[0].yazi %></a>
         </nav>
     </div>
 </header>

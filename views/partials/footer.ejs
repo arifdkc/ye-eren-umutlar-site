@@ -1,43 +1,32 @@
-<footer class="main-footer">
-    <div class="container footer-container">
-        <div class="footer-logo">
-            <img src="images/logo.webp" alt="<%= site.kisaAd %> Logo" width="300" height="57">
+<footer class="alt">
+    <div class="kap alt-izgara">
+        <div>
+            <img src="images/logo.webp" alt="<%= site.kisaAd %>" width="1200" height="226" loading="lazy">
             <p>Çocuklarımızın geleceği için en iyisini sunuyoruz.</p>
-        </div>
-
-        <div class="footer-links">
-            <h3>Hızlı Linkler</h3>
-            <ul>
-                <li><a href="./">Ana Sayfa</a></li>
-                <li><a href="blogs">Blog</a></li>
-                <li><a href="hakkimizda">Hakkımızda</a></li>
-                <li><a href="iletisim">İletişim</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-contact">
-            <h3>İletişim</h3>
-            <ul>
-                <li><i class="fas fa-map-marker-alt"></i> <%= site.adres %></li>
-                <% site.telefonlar.forEach(t => { %>
-                <li><i class="fas fa-phone"></i> <a href="tel:<%= t.numara %>"><%= t.yazi %></a></li>
-                <% }) %>
-                <li><i class="fas fa-envelope"></i> <a href="mailto:<%= site.eposta %>"><%= site.eposta %></a></li>
-            </ul>
-        </div>
-
-        <div class="footer-social">
-            <h3>Sosyal Medya</h3>
-            <div class="social-icons"><%- include("sosyal") %></div>
-        </div>
-    </div>
-
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; <%= new Date().getFullYear() %> <%= site.kisaAd %>. Tüm hakları saklıdır.</p>
-            <div class="footer-policy-links">
-                <a href="gizlilik-politikasi">Gizlilik Politikası</a>
+            <div class="sosyal">
+                <a href="<%= site.instagram %>" aria-label="Instagram"><%- include("ikon", { ikon: "instagram" }) %></a>
+                <a href="<%= site.facebook %>" aria-label="Facebook"><%- include("ikon", { ikon: "facebook" }) %></a>
+                <a href="https://wa.me/<%= site.whatsapp %>" aria-label="WhatsApp"><%- include("ikon", { ikon: "whatsapp" }) %></a>
             </div>
         </div>
+        <nav aria-label="Alt menü">
+            <h2>Sayfalar</h2>
+            <a href="./">Ana Sayfa</a>
+            <a href="blogs">Blog</a>
+            <a href="hakkimizda">Hakkımızda</a>
+            <a href="iletisim">İletişim</a>
+        </nav>
+        <div>
+            <h2>İletişim</h2>
+            <p><%= site.adres %></p>
+            <% site.telefonlar.forEach(t => { %>
+            <a href="tel:<%= t.numara %>"><%= t.yazi %></a>
+            <% }) %>
+            <a href="mailto:<%= site.eposta %>"><%= site.eposta %></a>
+        </div>
+    </div>
+    <div class="kap alt-son">
+        <p>&copy; <%= new Date().getFullYear() %> <%= site.kisaAd %>. Tüm hakları saklıdır.</p>
+        <a href="gizlilik-politikasi">Gizlilik Politikası</a>
     </div>
 </footer>

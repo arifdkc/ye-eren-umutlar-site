@@ -1,9 +1,9 @@
-<article class="blog-card">
-    <a href="<%= yazi.adres %>" tabindex="-1" aria-hidden="true"><img src="images/<%= yazi.kapak %>" alt="" loading="lazy"></a>
-    <div class="blog-content">
-        <time datetime="<%= yazi.tarihIso %>" class="blog-date"><%= yazi.tarihYazi %></time>
-        <<%= baslikEtiketi %>><%= yazi.baslik %></<%= baslikEtiketi %>>
+<article class="kart">
+    <img src="images/<%= yazi.kapak %>" alt="" width="1200" height="675" loading="lazy">
+    <div>
+        <p class="kunye"><time datetime="<%= yazi.tarihIso %>"><%= yazi.tarihYazi %></time> <span><%= yazi.okumaSuresi %> dk okuma</span></p>
+        <<%= baslikEtiketi %>><a href="<%= yazi.adres %>"><%= yazi.baslik %></a></<%= baslikEtiketi %>>
         <p><%= yazi.ozet %></p>
-        <a href="<%= yazi.adres %>" class="read-more" aria-label="<%= yazi.baslik %> yazısını oku">Devamını Oku <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <span class="devam" aria-hidden="true">Yazıyı oku <%- include("ikon", { ikon: "ok" }) %></span>
     </div>
 </article>

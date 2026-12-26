@@ -15,6 +15,10 @@ module.exports = {
   ],
   whatsapp: "905374110350",
   eposta: "ozelyeserenumutlaranaokulu@gmail.com",
+  calismaSaatleri: [
+    { gun: "Pazartesi - Cumartesi", saat: "07:00 - 19:00" },
+    { gun: "Pazar", saat: "Kapalı" },
+  ],
   instagram: "https://www.instagram.com/ozelyeserenumutlaranaokulu/",
   facebook: "https://www.facebook.com/profile.php?id=61574826497345",
 

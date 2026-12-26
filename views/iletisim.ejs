@@ -3,87 +3,53 @@
 
 <head>
     <%- include("partials/head") %>
-        <link rel="stylesheet" href="css/iletisim.css">
 </head>
 
 <body>
-    <!-- Header -->
     <%- include("partials/navbar") %>
-    <!-- İletişim Hero Bölümü -->
-    <section class="contact-hero">
-        <div class="container-contact">
-            <h1>Bizimle İletişime Geçin</h1>
-            <p>Size nasıl yardımcı olabileceğimizi öğrenmek için sabırsızlanıyoruz</p>
-        </div>
-    </section>
-
-    <!-- İletişim Bilgileri ve Form -->
-    <section class="contact-section">
-        <div class="containers">
-            <div class="contact-grid">
-                <!-- İletişim Bilgileri -->
-                <div class="contact">
-                    <div class="info-card">
-
-                        <div class="info-content">
-                            <h3>Adresimiz</h3>
-                            <p>Demirtaş Sakarya mahallesi Hastane caddesi no39/A<br>Osmangazi/Bursa</p>
-                        </div>
+    <main id="icerik">
+        <section class="sayfa-ust">
+            <div class="kap">
+                <h1>Bizimle iletişime geçin</h1>
+                <p>Size nasıl yardımcı olabileceğimizi öğrenmek için sabırsızlanıyoruz.</p>
+            </div>
+        </section>
+        <section class="bant">
+            <div class="kap iki iletisim">
+                <dl>
+                    <div>
+                        <dt><%- include("partials/ikon", { ikon: "telefon" }) %> Telefon</dt>
+                        <% site.telefonlar.forEach(t => { %>
+                        <dd><a href="tel:<%= t.numara %>"><%= t.yazi %></a></dd>
+                        <% }) %>
                     </div>
-
-                    <div class="info-card">
-
-                        <div class="info-content">
-                            <h3>Telefon</h3>
-                            <% site.telefonlar.forEach(t => { %>
-                            <p><a href="tel:<%= t.numara %>"><%= t.yazi %></a></p>
-                            <% }) %>
-                        </div>
+                    <div>
+                        <dt><%- include("partials/ikon", { ikon: "whatsapp" }) %> WhatsApp</dt>
+                        <dd><a href="https://wa.me/<%= site.whatsapp %>">Mesaj gönderin</a></dd>
                     </div>
-
-                    <div class="info-card">
-
-                        <div class="info-content">
-                            <h3>E-posta</h3>
-                            <p><a href="mailto:<%= site.eposta %>"><%= site.eposta %></a>
-                            </p>
-
-                        </div>
+                    <div>
+                        <dt><%- include("partials/ikon", { ikon: "eposta" }) %> E-posta</dt>
+                        <dd><a href="mailto:<%= site.eposta %>"><%= site.eposta %></a></dd>
                     </div>
-
-                    <div class="info-card">
-
-                        <div class="info-content">
-                            <h3>Çalışma Saatleri</h3>
-                            <p>Pazartesi - Cuma: 07:00 - 19:00</p>
-                            <p>Cumartesi: 07:00 - 19:00</p>
-                            <p>Pazar: Kapalı</p>
-                        </div>
+                    <div>
+                        <dt><%- include("partials/ikon", { ikon: "saat" }) %> Çalışma saatleri</dt>
+                        <% site.calismaSaatleri.forEach(s => { %>
+                        <dd><%= s.gun %>: <%= s.saat %></dd>
+                        <% }) %>
                     </div>
+                    <div>
+                        <dt><%- include("partials/ikon", { ikon: "konum" }) %> Adres</dt>
+                        <dd><%= site.adres %></dd>
+                        <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=<%= encodeURIComponent(site.adres) %>">Haritada aç</a></dd>
+                    </div>
+                </dl>
+                <div class="harita">
+                    <iframe title="Okulumuzun haritadaki yeri" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3043.885268864753!2d29.08837567547586!3d40.278298764053964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14ca4058ca5ab79f%3A0xae44071b57f41ffc!2sDemirta%C5%9F%20Sakarya%2C%20Hastane%20Cd.%20No%3A39%20D%3Aa%2C%2016245%20Osmangazi%CC%87%2FBursa!5e0!3m2!1str!2str!4v1745086296232!5m2!1str!2str" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
-
-
             </div>
-        </div>
-    </section>
-
-    <!-- Harita Bölümü -->
-    <section class="map-section">
-        <div class="container-map">
-            <h2>Bize Ulaşın</h2>
-            <div class="map-container">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3043.885268864753!2d29.08837567547586!3d40.278298764053964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14ca4058ca5ab79f%3A0xae44071b57f41ffc!2sDemirta%C5%9F%20Sakarya%2C%20Hastane%20Cd.%20No%3A39%20D%3Aa%2C%2016245%20Osmangazi%CC%87%2FBursa!5e0!3m2!1str!2str!4v1745086296232!5m2!1str!2str"
-                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-        </div>
-    </section>
-
-
-<%- include("partials/footer") %>
-    <!-- JavaScript Dosyaları -->
-<script src="js/scripts.js"></script>
+        </section>
+    </main>
+    <%- include("partials/footer") %>
 </body>
 
 </html>

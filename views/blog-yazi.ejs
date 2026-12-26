@@ -3,32 +3,65 @@
 
 <head>
     <%- include("partials/head") %>
-    <link rel="stylesheet" href="css/bloglar.css">
 </head>
 
 <body>
     <%- include("partials/navbar") %>
+    <main id="icerik">
+        <article>
+            <header class="yazi-ust">
+                <div class="kap">
+                    <a class="geri" href="blogs">Tüm yazılar</a>
+                    <h1><%= yazi.baslik %></h1>
+                    <p><%= yazi.ozet %></p>
+                    <p class="kunye"><time datetime="<%= yazi.tarihIso %>"><%= yazi.tarihYazi %></time> <span><%= yazi.okumaSuresi %> dk okuma</span></p>
+                </div>
+            </header>
+            <img class="yazi-kapak" src="images/<%= yazi.gorsel %>" alt="<%= yazi.gorselAciklama %>">
 
-    <section class="blog-hero">
-        <div class="container">
-            <h1 class="blog-title"><%= yazi.baslik %></h1>
-            <p class="blog-subtitle"><%= yazi.ozet %></p>
-            <time datetime="<%= yazi.tarihIso %>"><%= yazi.tarihYazi %></time>
-        </div>
-    </section>
-
-    <main class="blog-content container">
-        <article class="blog-article">
-            <div class="featured-image">
-                <img src="images/<%= yazi.gorsel %>" alt="<%= yazi.gorselAciklama %>">
+            <div class="kap yazi-govde">
+                <aside>
+                    <% if (yazi.basliklar.length > 2) { %>
+                    <details class="icindekiler" open>
+                        <summary>Bu yazıda</summary>
+                        <ol>
+                            <% yazi.basliklar.forEach(b => { %>
+                            <li><a href="#<%= b.id %>"><%- b.html %></a></li>
+                            <% }) %>
+                        </ol>
+                    </details>
+                    <% } %>
+                    <div class="yazi-boyu" role="group" aria-label="Yazı boyutu" hidden>
+                        <span>Yazı boyutu</span>
+                        <button type="button" data-boy="-1" aria-label="Yazıyı küçült">A−</button>
+                        <button type="button" data-boy="1" aria-label="Yazıyı büyüt">A+</button>
+                    </div>
+                </aside>
+                <div class="yazi">
+                    <%- yazi.icerik %>
+                </div>
             </div>
-
-            <%- yazi.icerik %>
         </article>
-    </main>
 
+        <% if (digerleri.length) { %>
+        <section class="bant yesil">
+            <div class="kap">
+                <div class="bolum-ust">
+                    <h2>Sıradaki yazılar</h2>
+                    <a class="devam" href="blogs">Tüm yazılar <%- include("partials/ikon", { ikon: "ok" }) %></a>
+                </div>
+                <div class="kartlar">
+                    <% digerleri.forEach(yazi => { %>
+                    <%- include("partials/blog-kart", { yazi, baslikEtiketi: "h3" }) %>
+                    <% }) %>
+                </div>
+            </div>
+        </section>
+        <% } %>
+
+        <%- include("partials/davet") %>
+    </main>
     <%- include("partials/footer") %>
-    <script src="js/scripts.js"></script>
 </body>
 
 </html>
