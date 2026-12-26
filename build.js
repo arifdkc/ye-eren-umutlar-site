@@ -1,0 +1,148 @@
+// content/ ve views/ klasörlerinden dist/ klasörüne yayına hazır siteyi üretir.
+const fs = require("fs");
+const path = require("path");
+const ejs = require("ejs");
+const matter = require("gray-matter");
+const markdownIt = require("markdown-it");
+const site = require("./site.config");
+
+const KOK = __dirname;
+const DIST = path.join(KOK, "dist");
+const BLOG = path.join(KOK, "content", "blog");
+const GORSELLER = path.join(KOK, "public", "images");
+const markdown = markdownIt({ html: true, linkify: true });
+const tarihBicimi = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+function yaziyiOku(dosya) {
+  const hata = (mesaj) => new Error(`content/blog/${dosya}: ${mesaj}`);
+  const { name, ext } = path.parse(dosya);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
+    throw hata("dosya adında yalnızca küçük İngilizce harf, rakam ve tire kullanın (örnek: okula-uyum.md)");
+  }
+
+  const { data, content } = matter(fs.readFileSync(path.join(BLOG, dosya), "utf8"));
+  for (const alan of ["baslik", "ozet", "tarih", "kapak"]) {
+    if (!data[alan]) throw hata(`"${alan}" alanı eksik`);
+  }
+
+  const tarih = new Date(data.tarih);
+  if (Number.isNaN(tarih.getTime())) throw hata('"tarih" 2026-01-31 biçiminde olmalı');
+
+  const gorsel = data.gorsel || data.kapak;
+  for (const resim of new Set([data.kapak, gorsel])) {
+    if (!fs.existsSync(path.join(GORSELLER, resim))) throw hata(`public/images/${resim} bulunamadı`);
+  }
+
+  return {
+    baslik: data.baslik,
+    ozet: data.ozet,
+    kapak: data.kapak,
+    gorsel,
+    gorselAciklama: data.gorselAciklama || data.baslik,
+    tarih,
+    tarihIso: tarih.toISOString().slice(0, 10),
+    tarihYazi: tarihBicimi.format(tarih),
+    adres: `blog-${name}`,
+    icerik: ext === ".md" ? `<section class="article-section">${markdown.render(content)}</section>` : content,
+  };
+}
+
+// "<" kaçırılır; böylece yazı başlıkları <script> etiketini kapatamaz.
+const jsonLd = (veri) => JSON.stringify({ "@context": "https://schema.org", ...veri }).replace(/</g, "\\u003c");
+
+const okulVerisi = {
+  "@type": "Preschool",
+  name: site.ad,
+  url: `${site.adresUrl}/`,
+  image: `${site.adresUrl}/images/paylasim.jpg`,
+  telephone: site.telefonlar[0].numara,
+  email: site.eposta,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Demirtaş Sakarya Mah. Hastane Cad. No:39/A",
+    postalCode: "16245",
+    addressLocality: "Osmangazi",
+    addressRegion: "Bursa",
+    addressCountry: "TR",
+  },
+  sameAs: [site.instagram, site.facebook],
+};
+
+async function sayfaYaz(sablon, dosyaAdi, sayfa, veri = {}) {
+  const adres = dosyaAdi === "index" ? "" : dosyaAdi;
+  const html = await ejs.renderFile(path.join(KOK, "views", `${sablon}.ejs`), {
+    site,
+    sayfa: {
+      aciklama: site.aciklama,
+      tur: "website",
+      gorselUrl: `${site.adresUrl}/images/paylasim.jpg`,
+      jsonLd: jsonLd(okulVerisi),
+      reklam: false,
+      ...sayfa,
+      url: `${site.adresUrl}/${adres}`,
+    },
+    ...veri,
+  });
+  fs.writeFileSync(path.join(DIST, `${dosyaAdi}.html`), html);
+}
+
+async function derle() {
+  const yazilar = fs
+    .readdirSync(BLOG)
+    .filter((d) => /\.(md|html)$/.test(d))
+    .map(yaziyiOku)
+    .sort((a, b) => b.tarih - a.tarih);
+
+  const tekrar = yazilar.find((y, i) => yazilar.findIndex((z) => z.adres === y.adres) !== i);
+  if (tekrar) throw new Error(`content/blog: "${tekrar.adres}" adresini iki dosya kullanıyor`);
+
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.cpSync(path.join(KOK, "public"), DIST, { recursive: true });
+
+  await sayfaYaz("index", "index", { baslik: "Özel Bursa Yeşeren Umutlar Anaokulu | Güvenli ve Sevgi Dolu Eğitim", reklam: true }, { yazilar });
+  await sayfaYaz("blogs", "blogs", { baslik: `Blog | ${site.kisaAd}`, aciklama: "Çocuk gelişimi, eğitim yaklaşımları ve anaokulu hayatı üzerine yazılar." }, { yazilar });
+  await sayfaYaz("hakkimizda", "hakkimizda", { baslik: `Hakkımızda | ${site.kisaAd}`, aciklama: "Yeşeren Umutlar Anaokulu'nun oyun temelli eğitim anlayışı, öğretmen kadrosu ve hedefleri." });
+  await sayfaYaz("iletisim", "iletisim", { baslik: `İletişim | ${site.kisaAd}`, aciklama: `${site.kisaAd} adres, telefon, e-posta ve çalışma saatleri. ${site.adres}` });
+  await sayfaYaz("gizlilik-politikasi", "gizlilik-politikasi", { baslik: `Gizlilik Politikası | ${site.kisaAd}` });
+  await sayfaYaz("404", "404", { baslik: "Sayfa Bulunamadı" });
+
+  for (const yazi of yazilar) {
+    const gorselUrl = `${site.adresUrl}/images/${yazi.gorsel}`;
+    await sayfaYaz(
+      "blog-yazi",
+      yazi.adres,
+      {
+        baslik: `${yazi.baslik} | ${site.kisaAd}`,
+        aciklama: yazi.ozet,
+        tur: "article",
+        gorselUrl,
+        jsonLd: jsonLd({
+          "@type": "BlogPosting",
+          headline: yazi.baslik,
+          description: yazi.ozet,
+          image: gorselUrl,
+          datePublished: yazi.tarihIso,
+          mainEntityOfPage: `${site.adresUrl}/${yazi.adres}`,
+          publisher: { "@type": "Preschool", name: site.ad },
+        }),
+      },
+      { yazi }
+    );
+  }
+
+  const adresler = ["", "blogs", "hakkimizda", "iletisim", "gizlilik-politikasi", ...yazilar.map((y) => y.adres)];
+  fs.writeFileSync(
+    path.join(DIST, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${adresler
+      .map((a) => `  <url><loc>${site.adresUrl}/${a}</loc></url>`)
+      .join("\n")}\n</urlset>\n`
+  );
+  fs.writeFileSync(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.adresUrl}/sitemap.xml\n`);
+
+  console.log(`${yazilar.length} blog yazısı ile site hazır: dist/`);
+}
+
+derle().catch((e) => {
+  console.error(`Site derlenemedi. ${e.message}`);
+  process.exit(1);
+});

@@ -13,9 +13,15 @@
 
 }
 
+.hakkımızda-metin {
+    flex: 1;
+    min-width: 0;
+}
+
 .container-hakkımızda img {
-    height: 600px;
-    max-width: 600px;
+    width: 45%;
+    height: auto;
+    align-self: flex-start;
     border-radius: 5%;
     margin-bottom: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -46,9 +52,6 @@
     text-align: justify;
     font-family: var(--font-title);
     color: var(--text-color);
-   min-width: 602px;
-    height: 600px;
-    
 }
 
 /* Responsive Design */
@@ -99,13 +102,10 @@
         align-items: center;
       
     }
-    .container-hakkımızda p{
-        min-width: 90%;
-        height: auto;
-    }
     .container-hakkımızda img {
-        height: 300px;
-        max-width: 300px;
+        width: 100%;
+        max-width: 400px;
+        align-self: center;
         margin-left: 0;
     }
 }

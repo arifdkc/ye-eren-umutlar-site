@@ -1,0 +1,9 @@
+<article class="blog-card">
+    <a href="<%= yazi.adres %>" tabindex="-1" aria-hidden="true"><img src="images/<%= yazi.kapak %>" alt="" loading="lazy"></a>
+    <div class="blog-content">
+        <time datetime="<%= yazi.tarihIso %>" class="blog-date"><%= yazi.tarihYazi %></time>
+        <<%= baslikEtiketi %>><%= yazi.baslik %></<%= baslikEtiketi %>>
+        <p><%= yazi.ozet %></p>
+        <a href="<%= yazi.adres %>" class="read-more" aria-label="<%= yazi.baslik %> yazısını oku">Devamını Oku <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+</article>

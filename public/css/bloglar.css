@@ -34,6 +34,9 @@
 }
 
 .featured-image {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
     margin-bottom: 30px;
     border-radius: 8px;
     overflow: hidden;
@@ -80,6 +83,20 @@
     margin-bottom: 15px;
     font-size: 1.05rem;
     line-height: 1.7;
+}
+
+.article-section ul:not(.styled-list) {
+    list-style: disc;
+}
+
+.article-section ul:not(.styled-list),
+.article-section ol {
+    margin: 0 0 15px 25px;
+}
+
+.article-section img {
+    max-width: 100%;
+    height: auto;
 }
 
 .styled-list {

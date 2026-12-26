@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <%- include("partials/head") %>
+    <link rel="stylesheet" href="css/bloglar.css">
+</head>
+
+<body>
+    <%- include("partials/navbar") %>
+
+    <section class="blog-hero">
+        <div class="container">
+            <h1 class="blog-title"><%= yazi.baslik %></h1>
+            <p class="blog-subtitle"><%= yazi.ozet %></p>
+            <time datetime="<%= yazi.tarihIso %>"><%= yazi.tarihYazi %></time>
+        </div>
+    </section>
+
+    <main class="blog-content container">
+        <article class="blog-article">
+            <div class="featured-image">
+                <img src="images/<%= yazi.gorsel %>" alt="<%= yazi.gorselAciklama %>">
+            </div>
+
+            <%- yazi.icerik %>
+        </article>
+    </main>
+
+    <%- include("partials/footer") %>
+    <script src="js/scripts.js"></script>
+</body>
+
+</html>

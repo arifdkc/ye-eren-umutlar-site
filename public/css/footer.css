@@ -107,6 +107,10 @@
     color: rgba(255, 255, 255, 0.5);
     font-size: 0.9rem;
 }
+.footer-policy-links a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
 @media (max-width: 768px){
 .footer-container {
     grid-template-columns: 1fr;
